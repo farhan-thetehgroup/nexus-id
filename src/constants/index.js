@@ -298,18 +298,44 @@ export const SUPPORTED_BY = [
 ];
 
 export const LOCATION_DATA = {
-  title: "Royal Tulip Gunung Geulis Resort and Golf",
-  address: "Jl. Bukit Geulis, Nagrak, Gadog-Bogor, Kabupaten Bogor, Jawa Barat 16720",
+  title: "The Tribrata Hotel & Convention Center",
+  address:
+    "Jl. Darmawangsa Raya, Pulo, Kebayoran Baru, Jakarta Selatan, DKI Jakarta 12160",
   date: "24 March 2027",
-  room: "Royal Tulip Ballroom South, Royal Tulip Ballroom West, Royal Tulip Ballroom East",
-  // image: "/images/venue/jakarta.webp", // Main image displayed in the section
+  // room: "The Opus Grand Ballroom", // Set once the exact 2027 room allocation is confirmed
   images: [
-    { src: "/images/venue/royal-tulip-enterence.jpg", alt: "Royal Tulip Gunung Geulis Resort and Golf - Entrance" },
-    { src: "/images/venue/royal-tulip-ballroom.jpg", alt: "Royal Tulip Ballroom South" },
-    { src: "/images/venue/royal-tulip-drone.jpg", alt: "Royal Tulip Gunung Geulis Resort and Golf - Drone" },
-    { src: "/images/venue/royal-tulip-food.jpg", alt: "Royal Tulip Gunung Geulis Resort and Golf - Food" },
-  ], // Gallery images for modal view
-  googleMapsUrl: "https://maps.app.goo.gl/YmMWRHamWmRfqyjy9",
+    {
+      src: "/images/venue/tribrata-exterior.webp",
+      alt: "The Tribrata Hotel & Convention Center - Exterior Facade",
+      label: "Exterior",
+      title: "The Tribrata Darmawangsa",
+    },
+    {
+      src: "/images/venue/tribrata-ballroom.webp",
+      alt: "The Tribrata Hotel & Convention Center - The Opus Grand Ballroom",
+      label: "Grand Ballroom",
+      title: "The Opus Grand Ballroom",
+    },
+    {
+      src: "/images/venue/tribrata-foyer.webp",
+      alt: "The Tribrata Hotel & Convention Center - Pre-Function Grand Foyer",
+      label: "Grand Foyer",
+      title: "Pre-Function Colonnade",
+    },
+    {
+      src: "/images/venue/tribrata-aerial.webp",
+      alt: "The Tribrata Hotel & Convention Center - Aerial View",
+      label: "Aerial View",
+      title: "Darmawangsa, South Jakarta",
+    },
+    {
+      src: "/images/venue/tribrata-meeting-room.webp",
+      alt: "The Tribrata Hotel & Convention Center - Conference and Meeting Room",
+      label: "Meeting Space",
+      title: "Conference & Breakout Rooms",
+    },
+  ],
+  googleMapsUrl: "https://maps.app.goo.gl/XBrrwszwC9CQQDEP7",
   additionalInfo: "Parking available on-site. Free Wi-Fi provided.",
 };
 
