@@ -1,8 +1,8 @@
 /* eslint-disable prettier/prettier */
 /* eslint-disable no-undef */
 import { useEffect, useRef, useState } from "react";
-import { animate, motion, useMotionValue, useTransform } from "framer-motion";
-import { Calendar, Clock, Coffee, UtensilsCrossed, Mic, User, UserPlus, Users, Monitor } from "lucide-react";
+import { animate, AnimatePresence, motion, useMotionValue, useTransform } from "framer-motion";
+import { Calendar, Clock, Coffee, MapPin, UtensilsCrossed, Mic, User, UserPlus, Users, Monitor } from "lucide-react";
 
 import {
   MaskedLine,
@@ -10,9 +10,16 @@ import {
 } from "../components/common/ui/SectionEntry";
 import { GlowField } from "../components/common/ui/GlowField";
 import { CursorSpotlight as TabCursorSpotlight } from "../components/common/ui/CursorSpotlight";
-import { GlassButton } from "../components/common/ui/GlassButton";
 import { useMotionPreference } from "../components/aurora/useMotionPreference";
-import { AGENDA_DAY_1, AGENDA_DAY_2, LOCATION_DATA } from "../constants";
+import { AGENDA_DAY_1, LOCATION_DATA } from "../constants";
+
+const speakerInitials = (name = "") =>
+  name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("");
 
 const SpeakerAvatarWithTooltip = ({ speaker, children, className = "" }) => (
   <div className={`group/tooltip relative inline-block ${className}`}>
@@ -39,11 +46,17 @@ const PhotoStack = ({ children }) => (
 const InlineAvatar = ({ speaker, badge, badgeTone = "bg-purple-500" }) => (
   <SpeakerAvatarWithTooltip speaker={speaker}>
     <AvatarRing className="h-9 w-9 sm:h-10 sm:w-10">
-      <img
-        alt={speaker.name}
-        className="h-full w-full object-cover"
-        src={speaker.image}
-      />
+      {speaker.image ? (
+        <img
+          alt={speaker.name}
+          className="h-full w-full object-cover"
+          src={speaker.image}
+        />
+      ) : (
+        <span className="flex h-full w-full items-center justify-center bg-white/[0.04] [font-family:var(--nx-mono)] text-xs font-normal uppercase tracking-[0.08em] text-emerald-300">
+          {speakerInitials(speaker.name)}
+        </span>
+      )}
       {badge && (
         <div className={`absolute -bottom-0.5 -right-0.5 rounded-full ${badgeTone} border border-[#07161f] p-0.5 sm:border-2 sm:p-1`}>
           {badge}
@@ -85,78 +98,95 @@ const AgendaRow = ({ agendaItem, index }) => {
 
       <div className="flex flex-col items-start gap-3 sm:flex-row sm:gap-6">
         {/* Time */}
-        <div className="w-full flex-shrink-0 sm:w-32 md:w-44">
+        <div className="w-full flex-shrink-0 sm:w-36 md:w-48">
           <div className="flex items-center gap-2">
             <Clock className="h-4 w-4 flex-shrink-0 text-emerald-300" />
             <span className="text-sm font-semibold whitespace-nowrap text-emerald-300">
               {agendaItem.time}
             </span>
           </div>
+          {(agendaItem.duration || agendaItem.location) && (
+            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-0.5 pl-6 text-xs text-white/50">
+              {agendaItem.duration && <span>{agendaItem.duration}</span>}
+              {agendaItem.location && (
+                <span className="inline-flex items-center gap-1 text-cyan-300/80">
+                  <MapPin className="h-3 w-3 flex-shrink-0" />
+                  {agendaItem.location}
+                </span>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Icon column — only for rows whose identity is an icon/logo;
             speaker photos live inline in the content stack (FT-style). */}
-        <div className="flex-shrink-0">
-          {isDemoSession ? (
-            <div className="relative h-12 w-20 overflow-hidden rounded-xl border border-white/15 bg-white p-1 transition-colors duration-300 group-hover:border-white/30 sm:h-16 sm:w-28 sm:p-1.5 md:h-20 md:w-36 md:p-2">
-              <img
-                alt={agendaItem.title}
-                className="h-full w-full object-contain"
-                src={agendaItem.image}
-              />
-            </div>
-          ) : isRegistration ? (
-            <div className="nx-glass-icon flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
-              <UserPlus className="h-6 w-6 text-cyan-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
-            </div>
-          ) : isMeeting ? (
-            <div className="nx-glass-icon flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
-              <Users className="h-6 w-6 text-teal-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
-            </div>
-          ) : isBreakAndDemo ? (
-            agendaItem.images && agendaItem.images.length > 0 ? (
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-                {/* Lunch Break Icon */}
-                <div className="nx-glass-icon flex h-12 w-12 flex-shrink-0 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
-                  <UtensilsCrossed className="h-6 w-6 text-amber-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
-                </div>
-
-                {/* Demo Session Logos */}
-                {agendaItem.images.map((img, idx) => (
-                  <a
-                    key={idx}
-                    href={img.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/logo">
-                    <div className="relative h-16 w-24 overflow-hidden rounded-xl border border-white/15 bg-white p-1.5 transition-colors duration-300 group-hover/logo:border-white/30 sm:h-20 sm:w-32 sm:p-2 md:h-24 md:w-40 md:p-2.5">
-                      <img
-                        alt={img.alt}
-                        className="h-full w-full object-contain"
-                        src={img.src}
-                      />
-                    </div>
-                  </a>
-                ))}
+        {(isDemoSession || isRegistration || isMeeting || isBreakAndDemo || isBreak) && (
+          <div className="flex-shrink-0">
+            {isDemoSession ? (
+              <div className="relative h-12 w-20 overflow-hidden rounded-xl border border-white/15 bg-white p-1 transition-colors duration-300 group-hover:border-white/30 sm:h-16 sm:w-28 sm:p-1.5 md:h-20 md:w-36 md:p-2">
+                <img
+                  alt={agendaItem.title}
+                  className="h-full w-full object-contain"
+                  src={agendaItem.image}
+                />
               </div>
-            ) : (
+            ) : isRegistration ? (
               <div className="nx-glass-icon flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
-                <div className="flex items-center gap-1">
-                  <Coffee className="h-4 w-4 text-purple-300" />
-                  <Monitor className="h-4 w-4 text-purple-300" />
-                </div>
+                <UserPlus className="h-6 w-6 text-cyan-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
               </div>
-            )
-          ) : isBreak ? (
-            <div className="nx-glass-icon flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
-              {agendaItem.title.toLowerCase().includes("lunch") || agendaItem.title.toLowerCase().includes("dinner") ? (
-                <UtensilsCrossed className="h-6 w-6 text-amber-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
+            ) : isMeeting ? (
+              <div className="nx-glass-icon flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
+                <Users className="h-6 w-6 text-teal-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
+              </div>
+            ) : isBreakAndDemo ? (
+              agendaItem.images && agendaItem.images.length > 0 ? (
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+                  {/* Lunch Break Icon */}
+                  <div className="nx-glass-icon flex h-12 w-12 flex-shrink-0 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
+                    <UtensilsCrossed className="h-6 w-6 text-amber-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
+                  </div>
+
+                  {/* Demo Session Logos */}
+                  {agendaItem.images.map((img, idx) => (
+                    <a
+                      key={idx}
+                      href={img.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/logo">
+                      <div className="relative h-16 w-24 overflow-hidden rounded-xl border border-white/15 bg-white p-1.5 transition-colors duration-300 group-hover/logo:border-white/30 sm:h-20 sm:w-32 sm:p-2 md:h-24 md:w-40 md:p-2.5">
+                        <img
+                          alt={img.alt}
+                          className="h-full w-full object-contain"
+                          src={img.src}
+                        />
+                      </div>
+                    </a>
+                  ))}
+                </div>
               ) : (
-                <Coffee className="h-6 w-6 text-amber-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
-              )}
-            </div>
-          ) : null}
-        </div>
+                <div className="nx-glass-icon flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
+                  <div className="flex items-center gap-1">
+                    {agendaItem.title.toLowerCase().includes("lunch") ? (
+                      <UtensilsCrossed className="h-4 w-4 text-amber-300" />
+                    ) : (
+                      <Coffee className="h-4 w-4 text-purple-300" />
+                    )}
+                    <Monitor className="h-4 w-4 text-purple-300" />
+                  </div>
+                </div>
+              )
+            ) : isBreak ? (
+              <div className="nx-glass-icon flex h-12 w-12 items-center justify-center sm:h-14 sm:w-14 md:h-16 md:w-16">
+                {agendaItem.title.toLowerCase().includes("lunch") || agendaItem.title.toLowerCase().includes("dinner") ? (
+                  <UtensilsCrossed className="h-6 w-6 text-amber-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
+                ) : (
+                  <Coffee className="h-6 w-6 text-amber-300 sm:h-7 sm:w-7 md:h-8 md:w-8" />
+                )}
+              </div>
+            ) : null}
+          </div>
+        )}
 
         {/* Content */}
         <div className="min-w-0 w-full flex-1 sm:w-auto">
@@ -205,6 +235,11 @@ const AgendaRow = ({ agendaItem, index }) => {
             </div>
           ) : (
             <>
+              {agendaItem.category && (
+                <span className="mb-1 inline-block [font-family:var(--nx-mono)] text-[0.65rem] font-normal uppercase tracking-[0.18em] text-cyan-300/85">
+                  {agendaItem.category}
+                </span>
+              )}
               <h3 className="mb-1 text-lg font-bold text-white sm:text-lg md:text-xl">
                 {agendaItem.title}
               </h3>
@@ -262,7 +297,7 @@ const AgendaRow = ({ agendaItem, index }) => {
                       </p>
                     </div>
                   )}
-                  {agendaItem.speakers && agendaItem.speakers.length > 0 && !agendaItem.moderator && (
+                  {agendaItem.speakers && agendaItem.speakers.length > 0 && (
                     <div className="space-y-1">
                       {agendaItem.speakers.map((speaker, idx) => (
                         <div key={idx} className="flex items-center gap-1.5 sm:gap-2">
@@ -296,7 +331,6 @@ const AgendaRow = ({ agendaItem, index }) => {
    the tab row renders only the days this site actually carries data for. */
 const AGENDA_DAYS = [
   { id: "day-1", label: "Day 1", items: AGENDA_DAY_1 },
-  { id: "day-2", label: "Day 2", items: AGENDA_DAY_2 },
 ];
 
 /* Glass Tabs (Framer marketplace parity): a frosted pill that stretches from
@@ -460,6 +494,11 @@ const DayTabs = ({ days, activeId, onChange }) => {
 
 export const AgendaSection = () => {
   const entry = useSectionEntry();
+  const [activeDay, setActiveDay] = useState(AGENDA_DAYS[0].id);
+
+  const currentDay =
+    AGENDA_DAYS.find((day) => day.id === activeDay) ?? AGENDA_DAYS[0];
+  const currentAgenda = currentDay.items;
 
   return (
     <section
@@ -530,40 +569,32 @@ export const AgendaSection = () => {
           </div>
         </div>
 
-        {/* 2027 programme still pending: one glass pane instead of the day
-            tabs + agenda rows. AgendaRow / DayTabs above stay in the file
-            untouched — swap this block back when AGENDA_DAY_* lands. */}
-        <div className="mx-auto max-w-3xl">
-          <motion.div
-            className="nx-glass-pane group relative overflow-hidden rounded-3xl px-6 py-12 text-center sm:px-12 sm:py-16"
-            {...entry.rise(0.42, 26)}>
-            <TabCursorSpotlight above size={160} />
+        {/* Day switcher — renders only when multiple days are scheduled */}
+        {AGENDA_DAYS.length > 1 && (
+          <div className="mb-8 flex justify-center sm:mb-10">
+            <motion.div {...entry.fade(0.42, 16)}>
+              <DayTabs
+                activeId={activeDay}
+                days={AGENDA_DAYS}
+                onChange={setActiveDay}
+              />
+            </motion.div>
+          </div>
+        )}
 
-            <div className="mb-5 flex justify-center">
-              <motion.div
-                className="nx-glass-chip inline-flex items-center gap-2 px-4 py-1.5"
-                {...entry.fade(0.52, 12, 0.6)}>
-                <Clock className="h-4 w-4 text-emerald-300" />
-                <span className="[font-family:var(--nx-mono)] text-[0.6rem] font-normal uppercase tracking-[0.22em] text-white sm:text-[0.7rem]">
-                  Coming Soon
-                </span>
-              </motion.div>
-            </div>
-
-            <h3 className="mb-3 text-2xl font-bold text-white sm:mb-4 sm:text-3xl md:text-4xl">
-              The Full Programme Is on Its Way
-            </h3>
-
-            <p className="mx-auto mb-8 max-w-xl text-sm text-white/70 sm:mb-10 sm:text-base">
-              We are finalising the session lineup for {LOCATION_DATA.date} —
-              keynotes, panel discussions, and sponsor demos. Check back soon
-              for the complete two-day agenda.
-            </p>
-
-            <GlassButton as="a" href="#register" className="px-8 py-4" tone="emerald">
-              <span className="nx-meta nx-meta--bright">Register Now</span>
-            </GlassButton>
-          </motion.div>
+        {/* Agenda list — flat glass rows flowing down the page, no scrollable box.
+            Day swaps play in wait mode: the old rows exit one by one first,
+            then the new rows enter one by one. */}
+        <div className="mx-auto flex max-w-6xl flex-col gap-3 sm:gap-4">
+          <AnimatePresence mode="wait">
+            {currentAgenda.map((item, index) => (
+              <AgendaRow
+                agendaItem={item}
+                index={index}
+                key={`${currentDay.id}-${item.id}`}
+              />
+            ))}
+          </AnimatePresence>
         </div>
       </div>
     </section>

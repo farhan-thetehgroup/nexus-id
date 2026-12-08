@@ -345,16 +345,14 @@ export const PHONE_WHATSAPP = "+852 68019775";
 export const WHATSAPP_MESSAGE =
   "Hi Nexus Team,\nI'm interested in joining as a sponsor for Nexus. Could we discuss the available sponsorship packages and next steps? Thank you!";
 
-/* 2027 speaker lineup - client table drop (chat screenshots): 27 rows.
-   Names / titles / companies are verbatim from the table; corporate email
-   columns stay in the client's spreadsheet, not on the public site.
-   Headshots pending - cards fall back to initials until the drop arrives.
-   Per-entry comment carries the session role tag from the table
-   (Opening / Keynote / Moderator / Fireside / Panelist / Presentation n)
-   for when the 2027 programme is assembled. */
+/* 2027 speaker lineup - 27 speakers.
+   Headshots live in public/images/speakers/2027/.
+   Per client note, Uli Agustina (OJK) and Yudhi Dwi Cahyono (Bank BRI)
+   headshots are excluded pending institutional permission; cards and agenda
+   avatars fall back to initials until approved. */
 export const SPEAKERS = [
   {
-    id: 1, // Opening
+    id: 1, // Opening - headshot excluded pending OJK permission
     fullName: "Uli Agustina",
     jobTitle: "Kepala Departemen Pengawasan Inovasi Teknologi Sektor Keuangan, Aset Keuangan Digital & Aset Kripto",
     company: "OJK",
@@ -364,27 +362,31 @@ export const SPEAKERS = [
     fullName: "Setiaji",
     jobTitle: "Director of Information Technology",
     company: "BPJS Kesehatan",
+    image: "/images/speakers/2027/Setiaji.png",
   },
   {
     id: 3, // Moderator
     fullName: "Pitra Saputra",
     jobTitle: "Head of Data Management",
     company: "Allo Bank",
+    image: "/images/speakers/2027/Pitra Saputra.png",
   },
   {
     id: 4, // Panelist
     fullName: "Hendy Gunawan",
     jobTitle: "Enterprise Data Governance and Data Protection Division Head",
     company: "Bank Sinarmas",
+    image: "/images/speakers/2027/Hendy Gunawan.png",
   },
   {
     id: 5, // Panelist
     fullName: "Suhelmy Syaifuddin",
     jobTitle: "VP - Head of Data Analytics & AI ML",
     company: "Indosat",
+    image: "/images/speakers/2027/Suhelmy Syaifuddin.png",
   },
   {
-    id: 6, // Panelist
+    id: 6, // Panelist - headshot excluded pending BRI permission
     fullName: "Yudhi Dwi Cahyono",
     jobTitle: "Department Head of Data & AI Governance",
     company: "Bank BRI",
@@ -392,470 +394,297 @@ export const SPEAKERS = [
   {
     id: 7, // Moderator
     fullName: "Rickent Putra Haki",
-    jobTitle: "VP of Technology",
+    jobTitle: "Vice President of Technology",
     company: "InJourney Hospitality",
+    image: "/images/speakers/2027/Rickent Putra Haki.png",
   },
   {
     id: 8, // Fireside
     fullName: "Siauw Yohanes Darmawan",
     jobTitle: "Sr. GM IT",
     company: "Combiphar",
+    image: "/images/speakers/2027/Siaw Yohanes Darmawan.png",
   },
   {
     id: 9, // Moderator
     fullName: "Varuna De Wass Gunawardena",
     jobTitle: "Head of IT",
     company: "Agrinesia Raya",
+    image: "/images/speakers/2027/Varuna De Wass Gunawardena.png",
   },
   {
     id: 10, // Panelist
     fullName: "Rajesh Grover",
     jobTitle: "Group Chief Digital & Technology Officer",
     company: "Domino's Pizza Indonesia",
+    image: "/images/speakers/2027/Rajesh Grover.png",
   },
   {
     id: 11, // Panelist
     fullName: "Dify Purba",
     jobTitle: "Head of Digital & AI Strategy",
     company: "JEC Eye Hospitals and Clinics",
+    image: "/images/speakers/2027/Dify Purba.png",
   },
   {
     id: 12, // Moderator
     fullName: "Jerry Pratama Hakim",
     jobTitle: "Head of Information Technology",
     company: "KPN Corp",
+    image: "/images/speakers/2027/Jerry Pratama Hakim.png",
   },
   {
-    id: 13, // Panelist - name cell unreadable in every OCR pass; derived from the corporate email yoke.susatyo@pertamina.com - CONFIRM spelling with the client
+    id: 13, // Panelist
     fullName: "Yoke Susatyo",
     jobTitle: "Trusted Adviser to Business Support Director",
     company: "Pertamina",
+    image: "/images/speakers/2027/Yoke Susatyo.png",
   },
   {
     id: 14, // Panelist
     fullName: "Joseph L",
     jobTitle: "IT and Digital Transformation Director",
     company: "PT Darma Henwa",
+    image: "/images/speakers/2027/Joseph Lembayung.png",
   },
   {
     id: 15, // Moderator
     fullName: "Erwin Susilo",
     jobTitle: "Head of Digital Transformation",
     company: "PT Sinar Mitra Sepadan Finance (SMSFinance)",
+    image: "/images/speakers/2027/Erwin Susilo.png",
   },
   {
     id: 16, // Panelist
     fullName: "Andreas Tanadi",
     jobTitle: "Head, Business Transformation",
     company: "MSIG",
+    image: "/images/speakers/2027/Andreas Tanadi.png",
   },
   {
     id: 17, // Panelist
     fullName: "Rachmadi Gustrian",
     jobTitle: "Chief Transformation",
     company: "IFG",
+    image: "/images/speakers/2027/Rachmadi Gustrian.png",
   },
   {
     id: 18, // Panelist
     fullName: "Henri H.",
     jobTitle: "Senior Vice President - Head of Strategic Transformation, Cybersecurity & AI GRC Enthusiast",
     company: "Adira Finance",
+    image: "/images/speakers/2027/Henry H..png",
   },
   {
     id: 19, // Presentation 1 - company cell literally "BUMN" (generic), flagged for the client to name the actual institution
     fullName: "Nikson Putra",
     jobTitle: "Information Security Division Head (SVP)",
     company: "BUMN",
+    image: "/images/speakers/2027/Nikson Putra.png",
   },
   {
     id: 20, // Presentation 2
     fullName: "Guntur Pratomo",
     jobTitle: "CISO",
     company: "Bank Sinarmas",
+    image: "/images/speakers/2027/Guntur Pratomo.png",
   },
   {
     id: 21, // Presentation 3
     fullName: "Sachunaden Prabhu",
     jobTitle: "CISO",
     company: "Bank Sahabat Sampoerna",
+    image: "/images/speakers/2027/Sachunaden Prabhu.png",
   },
   {
     id: 22, // Presentation 4
     fullName: "Ridwan Santoso",
     jobTitle: "IT Security Operations Department Head",
     company: "Allo Bank",
+    image: "/images/speakers/2027/Ridwan Santoso.png",
   },
   {
     id: 23, // Presentation 5
     fullName: "Anas Dwi Vidianto",
     jobTitle: "Cloud Cybersecurity & Operation Division Head",
     company: "Astra International",
+    image: "/images/speakers/2027/Anas Dwi Vidianto.png",
   },
   {
     id: 24, // Presentation 6
     fullName: "Nuzli Hernawan",
     jobTitle: "Business Director of Infrastructure, Cloud & Cybersecurity",
     company: "Telkomsigma",
+    image: "/images/speakers/2027/Nuzli Hernawan.png",
   },
   {
     id: 25, // Presentation 7
     fullName: "Dani Aquarius Febrianda",
     jobTitle: "AVP - Head of Information Security (BISO)",
     company: "Prudential Syariah",
+    image: "/images/speakers/2027/Dani Aquarius Febrianda.png",
   },
   {
     id: 26, // Presentation 8
     fullName: "Nico Restu Pratama",
     jobTitle: "Head of Cybersecurity",
     company: "Kideco Agung Jaya",
+    image: "/images/speakers/2027/Nico Restu Pratama.png",
   },
   {
-    id: 27, // Presentation 9 - title/email row is cut off at the bottom edge of the screenshot
+    id: 27, // Presentation 9 - title/email row was cut off in the original speaker sheet
     fullName: "Eryk Budi Pratama",
     jobTitle: undefined,
     company: "KADIN",
-  }
+    image: "/images/speakers/2027/Eryk Budi Pratama.png",
+  },
 ];
+
+const SPEAKERS_BY_ID = Object.fromEntries(
+  SPEAKERS.map((speaker) => [speaker.id, speaker]),
+);
+
+const agendaSpeaker = (id, roleOverride) => {
+  const speaker = SPEAKERS_BY_ID[id];
+  if (!speaker) {
+    throw new Error(`Unknown speaker id in agenda: ${id}`);
+  }
+
+  const defaultRole = [speaker.jobTitle, speaker.company]
+    .filter(Boolean)
+    .join(" - ");
+
+  return {
+    name: speaker.fullName,
+    image: speaker.image,
+    role: roleOverride ?? defaultRole,
+  };
+};
 
 export const AGENDA_DAY_1 = [
   {
     id: 1,
-    time: "02:30 PM - 03:00 PM",
-    title: "Check-in & Registration",
+    time: "08:00 AM - 09:00 AM",
+    duration: "60 minutes",
+    title: "Registration & Coffee",
     type: "registration",
-    description: "Check-in & Registration",
   },
   {
     id: 2,
-    time: "03:30 PM - 05:30 PM",
+    time: "09:00 AM - 09:10 AM",
+    duration: "10 minutes",
+    location: "Room 1",
+    category: "Orientation",
     title: "Welcoming Speech",
-    moderator: {
+    type: "session",
+    speaker: {
       name: "Jeffrey Teh",
       image: "/images/contacts/jeffreyteh.png",
-      role: "CEO of TEH Group",
+      role: "CEO, The TEH Group",
     },
-    type: "session",
-    // speaker: {
-    //   name: "Dr. Sarah Chen",
-    //   image: "/images/contacts/zen.png",
-    //   role: "Chief AI Officer, Tech Innovations Asia",
-    // },
-    // description: "Exploring the latest trends and innovations in enterprise technology",
   },
   {
     id: 3,
-    time: "03:40 PM - 04:10 PM",
-    title: "Session 1",
+    time: "09:10 AM - 09:20 AM",
+    duration: "10 minutes",
+    category: "Opening",
+    title: "Opening Speech",
     type: "session",
-    // moderator: {
-    //   name: "Jeffrey Teh",
-    //   image: "/images/contacts/jeffreyteh.png",
-    //   role: "CTO, The TEH Group",
-    // },
-    speakers: [
-      {
-        name: "Theo Sutarto",
-        image: "/images/speakers/Theo-Sutarto.webp",
-        role: "Assistant Deputy Minister, Coordinating Ministry for Economic Affairs of the Republic of Indonesia",
-      },
-    ],
-    description: "AI Governance for Sustainable Economic Growth: Policy Directions for Indonesia’s Digital Future",
+    speaker: agendaSpeaker(1),
   },
   {
     id: 4,
-    time: "04:10 PM - 04:40 PM",
-    title: "Sponsor Presentation",
-    type: "demo-session",
-    image: "/images/sponsors/CleanStart.webp",
-    speakers: [
-      {
-        name: "Nelish Jain",
-        image: "/images/speakers/Nelish-Jain.webp",
-        role: "Co-Founder and CEO -Clean Start",
-      },
-    ],
+    time: "09:20 AM - 09:45 AM",
+    duration: "25 minutes",
+    category: "Keynote Presentation",
+    title: "Strategic Transition: From Innovation Leadership to Operational Scale",
+    type: "session",
+    speaker: agendaSpeaker(2),
   },
   {
     id: 5,
-    time: "04:40 PM - 05:10 PM",
-    title: "Sponsor Presentation",
-    type: "demo-session",
-    image: "/images/sponsors/XTREMAX.webp",
-    speakers: [
-      {
-        name: "James Leong",
-        image: "/images/speakers/James-Leong.webp",
-        role: "Ceo and Founder - Xtremax",
-      },
-    ],
-    description: "Bridging the Gaps in AI Adaption",
+    time: "09:30 AM - Onward",
+    location: "Room 3",
+    title: "One-to-One Meeting",
+    type: "meeting",
   },
   {
     id: 6,
-    time: "05:10 PM - 05:40 PM",
-    title: "Sponsor Presentation",
-    type: "demo-session",
-    speakers: [
-      {
-        name: "Billy Yuliadi",
-        image: "/images/speakers/Billy-Yuliadi.webp",
-        role: "Technical Director - Tanium",
-      },
-    ],
-    image: "/images/sponsors/Tanium.webp",
-    description: "Stay Ready So You Don’t Need to Get Ready",
+    time: "09:45 AM - 10:30 AM",
+    duration: "45 minutes",
+    category: "Panel Session (Data)",
+    title: "Operationalizing AI at Scale: Bridging Data Governance, Analytics, and MLOps",
+    type: "session",
+    moderator: agendaSpeaker(3),
+    speakers: [agendaSpeaker(4), agendaSpeaker(5), agendaSpeaker(6)],
   },
   {
     id: 7,
-    time: "05:40 PM - 06:10 PM",
-    title: "Sponsor Presentation",
-    type: "demo-session",
-    speakers: [
-      {
-        name: "Michael Choo",
-        image: "/images/speakers/Michael-Choo.webp",
-        role: "Senior Solutions Architect - Sempiris APJ",
-      },
-    ],
-    image: "/images/sponsors/Semperis.webp",
-    description: "Mitigating Risk to the #1 Target for Attackers: Your Enterprise Identity System",
+    time: "10:30 AM - 11:00 AM",
+    duration: "30 minutes",
+    category: "Fireside Chat (AI)",
+    title: "Innovation Beyond the AI Hype: How Industries Built New Operations Inside Old Institutions",
+    type: "session",
+    moderator: agendaSpeaker(7),
+    speakers: [agendaSpeaker(8)],
   },
   {
     id: 8,
-    time: "06:10 PM",
-    title: "Dinner / Networking Drink",
-    type: "break"
-  }
-];
-
-export const AGENDA_DAY_2 = [
+    time: "11:00 AM - 11:30 AM",
+    duration: "30 minutes",
+    title: "Break + Demo",
+    type: "break&demo-session",
+  },
   {
     id: 9,
-    time: "08:00 AM",
-    title: "Registration & AM Coffee Break",
-    type: "registration",
-    description: "Networking and registration",
+    time: "11:30 AM - 12:15 PM",
+    duration: "45 minutes",
+    category: "Panel Session (AI)",
+    title: "Beyond AI: The Full Tech Stack Behind Innovative Digital Experiences",
+    type: "session",
+    moderator: agendaSpeaker(9),
+    speakers: [agendaSpeaker(10), agendaSpeaker(11)],
   },
   {
     id: 10,
-    time: "09:30 AM - 02:00 PM",
-    title: "One on One Meeting",
-    type: "meeting",
-    // speaker: {
-    //   name: "Michael Rodriguez",
-    //   image: "/images/contacts/ken.png",
-    //   role: "VP of Cybersecurity, Global Security Solutions",
-    // },
-    // description: "Deep dive into implementing zero trust security models",
+    time: "12:15 PM - 01:00 PM",
+    duration: "45 minutes",
+    category: "Panel Session (Digital Transformation)",
+    title: "Innovating Across a Portfolio: Digital Transformation in Multi-Business Holdings",
+    type: "session",
+    moderator: agendaSpeaker(12),
+    speakers: [agendaSpeaker(13), agendaSpeaker(14)],
+  },
+  {
+    id: 11,
+    time: "01:00 PM - 02:00 PM",
+    duration: "60 minutes",
+    title: "Private Lunch, DEMO and Lunch",
+    type: "break&demo-session",
+  },
+  {
+    id: 12,
+    time: "02:00 PM - 02:45 PM",
+    duration: "45 minutes",
+    category: "Panel Session (Transformation)",
+    title: "Innovation Inside the Box: Delivering Transformation Under Regulatory Scrutiny and Board-Level Expectations",
+    type: "session",
+    moderator: agendaSpeaker(15),
+    speakers: [
+      agendaSpeaker(16),
+      agendaSpeaker(17),
+      agendaSpeaker(
+        18,
+        "Senior Vice President - Head of Strategic Transformation - Adira Finance",
+      ),
+    ],
   },
   {
     id: 13,
-    time: "09:15 AM - 09:45 AM",
-    title: `Session 1 `,
+    time: "02:45 PM - 03:15 PM",
+    duration: "30 minutes",
+    title: "Closing Remarks & Certificates",
     type: "session",
-    speakers: [
-      {
-        name: "Drs. Slamet Aji Pamungkas, M.Eng",
-        image: "/images/speakers/Slamet-Aji.webp",
-        role: "Deputi Bidang Keamanan Siber dan Sandi Perekonomian - Badan Siber dan Sandi Negara (BSSN)",
-      },
-    ],
-    description: `The Future of Cybersecurity in Supporting Sustainable Economic Growth`,
+    description: "Recap of arc; Cross-cutting themes; Certificates & thank-yous",
   },
-  {
-    id: 14,
-    time: "09:45 AM - 10:30 AM",
-    title: `Session 2`,
-    type: "session",
-    moderator: {
-      name: "Adhiguna Mahendra",
-      image: "/images/speakers/Adhiguna-Mahendra.webp",
-      role: "Director of Data AI - Bunda Mulia University",
-    },
-    speakers: [
-      {
-        name: "Pinky Dezar Zulkarnain",
-        image: "/images/speakers/Pengky-Dezar.webp",
-        role: "Director of IT - BPK RI",
-      },
-      {
-        name: "Purnama Sulfa",
-        image: "/images/speakers/Purnama-Sulfa.webp",
-        role: "Head of Chief Information Security Division - Mandiri Taspen",
-      },
-      {
-        name: "Benedict Sulaiman",
-        image: "/images/speakers/Benedict-Sulaiman.webp",
-        role: "Director of IT - Mandaya Hospital",
-      },
-      {
-        name: "Dwi Prasetyo Minarto",
-        image: "/images/speakers/Dwi-Prasetyo.webp",
-        role: "VP of IT - PT Kilang Pertamina International",
-      }
-    ],
-    description: `Panel Discussion “AI-Powered Transformation: Building Smart, Secure, and Scalable Systems for 2026”"`,
-  },
-  {
-    id: 15,
-    time: "10:30 AM - 11:00 AM",
-    title: "Session 3",
-    type: "session",
-    speakers: [
-      {
-        name : "Dr. Anung Herlianto EC, SE.AKT, CA, MBA",
-        image: "/images/speakers/Dr-Anung-Herlianto.webp",
-        role: `Deputy Commissioner and Head of OJK Institute (Otoritas Jasa Keuangan)`,
-      }
-    ],
-    description: "Building Trust and Resilience in the Age of AI: The Regulatory Perspective",
-  },
-  {
-    id: 16,
-    time: "11:00 AM - 12:00 PM",
-    title: "PM Coffee Break",
-    type: "break"
-  },
-  {
-    id: 17,
-    time: "11:00 AM - 11:20 AM",
-    title: "Demo Session",
-    type: "demo-session",
-    image: "/images/sponsors/OrcaSecurity.webp",
-    description: "Agentless Cloud Security by Orca Security",
-  },
-  {
-    id: 18,
-    time: "11:20 AM - 11:40 AM",
-    title: "Demo Session",
-    type: "demo-session",
-    image: "/images/sponsors/Semperis.webp",
-    description: "Active Directory Protection",
-  },
-  {
-    id: 19,
-    time: "11:40 AM - 12:00 PM",
-    title: "Demo Session",
-    type: "demo-session",
-    image: "/images/sponsors/LMNTRIX.webp",
-    description: "MDR and Active Defense",
-  },
-  {
-    id: 20,
-    time: "12:00 PM - 01:00 PM",
-    title: "Lunch Break",
-    type: "break"
-  },
-  {
-    id: 21,
-    time: "01:00 PM - 01:30 PM",
-    title: "Sponsor Presentation",
-    type: "demo-session",
-    image: "/images/sponsors/TelinPro.webp",
-    description: "TelinPro",
-  },
-  
-  {
-    id: 22,
-    time: "01:30 PM - 02:00 PM",
-    title: "Session 4",
-    type: "session",
-    speakers: [
-      {
-        name: `Mochammad Firdaus`,
-        image: "/images/speakers/Mochammad-Firdaus.webp",
-        role: `Director of Electronics Service System, Network, and Infrastructure - Kementrian Investasi dan Hilirisasi`,
-      }
-    ],
-    description: "Modernizing Public Investment Services: Building Fast, Transparent, and Integrated Digital Systems for Global Competitiveness",
-  },
-  {
-    id: 23,
-    time: "02:00 PM - 02:30 PM",
-    title: "Session 5",
-    type: "session",
-    speakers: [
-      {
-        name: `Dea Saka Kurnia Putra`,
-        image: "/images/speakers/Dea-Saka.webp",
-        role: `Cybersecurity Expert`,
-      }
-    ],
-    description: "Strengthening Indonesia’s Cyber Resilience: Strategic Policy, Industry Coordination, and Infrastructure Protection in the AI Era",
-  },
-  {
-    id: 24,
-    time: "02:30 PM - 03:00 PM",
-    title: "Session 6",
-    type: "session",
-    speakers: [
-      {
-        name: `Ashok Bajpai`,
-        image: "/images/speakers/Ahok-Bajpai.webp",
-        role: `Chief Transformation Officer - PT Pertamina Bina Medika IHC`,
-      }
-    ],
-    description: "Healthcare Transformation at Scale: Building a Smart, Agile, and Efficient National Hospital Network",
-  },
-  {
-    id: 25,
-    time: "03:00 PM - 03:40 PM",
-    title: "Session 7",
-    type: "session",
-    moderator: {
-      name: "Raymond Tjahja",
-      image: "/images/speakers/Raymond-Tjahja.webp",
-    },
-    speakers: [
-      {
-        name: `I Gede Darwin Atma Winarta`,
-        image: "/images/speakers/Gede-Darwin.webp",
-        role: `Head of Digital Transformation - BCA Life`,
-      },
-      {
-        name: `Surya Adhi Saputra`,
-        image: "/images/speakers/Surya-Adhi.webp",
-        role: `Country Digital and Technology Head for Indonesia, Philippines, and Thailand - Haleon`,
-      }
-    ],
-    description: "Fireside Chat - Driving Intelligent Transformation: Lessons from Leading Industries",
-  },
-  {
-    id: 26,
-    time: "03:40 PM - 04:20 PM",
-    title: "Session 8 : Roundtable Discussions",
-    type: "roundtable",
-    roundtables: [
-      {
-        title: `Roundtable 1 - "AI Adoption in Large-Scale Enterprises: Strategy, Governance, and Real Business Impact"`,
-        speakers: [
-          {
-            name: `Donny Wu`,
-            image: "/images/speakers/Donny-Wu.webp",
-            role: `Vice President of Digital Initiatives and Solutions - Sinarmas Land`,
-          }
-        ]
-      },
-      {
-        title: `Roundtable 2 - "AI Adoption in Large-Scale Enterprises: Strategy, Governance, and Real Business Impact"`,
-        speakers: [
-          {
-            name: `Darmadi`,
-            image: "/images/speakers/Darmadi.webp",
-            role: `Chief Information Officer - Toyota Astra Motor`,
-          }
-        ]
-      },
-      {
-        title: `Roundtable 3 - "Leveraging Generative AI to Personalize Customer Experience in Life Sciences and Healthcare"`,
-        speakers: [
-          {
-            name: `Widianty`,
-            image: "/images/speakers/Widianty.jpeg",
-            role: `Head of Tech - PT Kalbe Farma, Tbk`,
-          }
-        ]
-      }
-    ]
-  }
 ];
