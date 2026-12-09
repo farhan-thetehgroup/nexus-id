@@ -298,18 +298,19 @@ export const SUPPORTED_BY = [
 ];
 
 export const LOCATION_DATA = {
-  title: "Royal Tulip Gunung Geulis Resort and Golf",
-  address: "Jl. Bukit Geulis, Nagrak, Gadog-Bogor, Kabupaten Bogor, Jawa Barat 16720",
+  title: "The Ritz-Carlton Jakarta, Mega Kuningan",
+  address: "Jl. DR. Ide Anak Agung Gde Agung Kav. E-1.1 No. 1, Kuningan Timur, Setiabudi, Jakarta Selatan 12950",
   date: "24 March 2027",
-  room: "Royal Tulip Ballroom South, Royal Tulip Ballroom West, Royal Tulip Ballroom East",
-  // image: "/images/venue/jakarta.webp", // Main image displayed in the section
+  // Room withheld until the client confirms the booked ballroom(s);
+  // the Grand Ballroom, Ballroom 1/2, and Mutiara rooms are all candidates.
+  // Official Marriott/scene7 & cache.marriott.com property photos, pulled at 1600px.
   images: [
-    { src: "/images/venue/royal-tulip-enterence.jpg", alt: "Royal Tulip Gunung Geulis Resort and Golf - Entrance" },
-    { src: "/images/venue/royal-tulip-ballroom.jpg", alt: "Royal Tulip Ballroom South" },
-    { src: "/images/venue/royal-tulip-drone.jpg", alt: "Royal Tulip Gunung Geulis Resort and Golf - Drone" },
-    { src: "/images/venue/royal-tulip-food.jpg", alt: "Royal Tulip Gunung Geulis Resort and Golf - Food" },
+    { src: "/images/venue/ritz-carlton-lobby.jpg", alt: "The Ritz-Carlton Jakarta, Mega Kuningan - Grand Lobby" },
+    { src: "/images/venue/ritz-carlton-grand-ballroom.jpg", alt: "The Ritz-Carlton Grand Ballroom" },
+    { src: "/images/venue/ritz-carlton-mutiara-breakouts.jpg", alt: "Mutiara Breakout Rooms" },
+    { src: "/images/venue/ritz-carlton-asia-restaurant.jpg", alt: "Asia Restaurant" },
   ], // Gallery images for modal view
-  googleMapsUrl: "https://maps.app.goo.gl/YmMWRHamWmRfqyjy9",
+  googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=The+Ritz-Carlton+Jakarta+Mega+Kuningan",
   additionalInfo: "Parking available on-site. Free Wi-Fi provided.",
 };
 
